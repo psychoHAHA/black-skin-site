@@ -2277,22 +2277,31 @@ html.js .about:not(.is-visible) .about__media {
   height: clamp(240rem, 32vw, 440rem);
   content: "";
   pointer-events: none;
-  clip-path: inset(0);
-  -webkit-clip-path: inset(0);
-  -webkit-transition: clip-path 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
-  transition: clip-path 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  -webkit-transform: scaleY(1);
+      -ms-transform: scaleY(1);
+          transform: scaleY(1);
+  -webkit-transition: -webkit-transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition: -webkit-transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition: transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  transition: transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1), -webkit-transform 1000ms cubic-bezier(0.2, 0.65, 0.3, 1);
 }
 
 .team::before,
 .about::before,
 .portfolio::after {
   top: 0;
+  -webkit-transform-origin: top;
+      -ms-transform-origin: top;
+          transform-origin: top;
 }
 
 .team::after,
 .about::after,
 .portfolio::before {
   bottom: 0;
+  -webkit-transform-origin: bottom;
+      -ms-transform-origin: bottom;
+          transform-origin: bottom;
 }
 
 .team::before,
@@ -2375,15 +2384,17 @@ html.js .about:not(.is-visible) .about__media {
 html.js .team:not(.is-visible)::before,
 html.js .portfolio:not(.is-visible)::before,
 html.js .about:not(.is-visible)::before {
-  clip-path: inset(0 0 100% 0);
-  -webkit-clip-path: inset(0 0 100% 0);
+  -webkit-transform: scaleY(0);
+      -ms-transform: scaleY(0);
+          transform: scaleY(0);
 }
 
 html.js .team:not(.is-visible)::after,
 html.js .portfolio:not(.is-visible)::after,
 html.js .about:not(.is-visible)::after {
-  clip-path: inset(100% 0 0 0);
-  -webkit-clip-path: inset(100% 0 0 0);
+  -webkit-transform: scaleY(0);
+      -ms-transform: scaleY(0);
+          transform: scaleY(0);
 }
 
 html.js .intro:not(.is-visible) .intro__left,
@@ -2439,8 +2450,9 @@ html.js .footer:not(.is-visible) .footer__copyright {
   .portfolio::after,
   .about::before,
   .about::after {
-    clip-path: inset(0) !important;
-    -webkit-clip-path: inset(0) !important;
+    -webkit-transform: scaleY(1) !important;
+        -ms-transform: scaleY(1) !important;
+            transform: scaleY(1) !important;
     -webkit-transition-duration: 0.01ms !important;
             transition-duration: 0.01ms !important;
   }
