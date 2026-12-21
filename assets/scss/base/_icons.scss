@@ -1,0 +1,43 @@
+@use '../icons.generated';
+@use '../base/variables' as *;
+$icons-path: '../images/icons/mono';
+
+.icon {
+  position: relative;
+  line-height: 1;
+  vertical-align: middle;
+
+  &::before,
+  &::after {
+    content: '';
+    display: block;
+    width: 24rem;
+    height: 24rem;
+
+    @include mobile {
+      width: 20rem;
+      height: 20rem;
+    }
+
+    background-color: currentColor;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+  }
+
+  &::after {
+    content: none;
+  }
+
+  &.icon--after {
+    &::before {
+      content: none;
+    }
+    &::after {
+      content: '';
+    }
+  }
+}

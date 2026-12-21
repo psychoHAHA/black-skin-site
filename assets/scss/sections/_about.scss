@@ -1,0 +1,128 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.about {
+  position: relative;
+  display: flex;
+  min-height: clamp(520rem, 68svh, 720rem);
+  align-items: center;
+  padding-block: 72rem;
+  background-color: $secondary-secondary200;
+  color: $primary-primary900;
+
+  &__container {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(40rem, 7vw, 120rem);
+  }
+
+  &__content {
+    max-width: 600rem;
+    transition: opacity 750ms ease, transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  }
+
+  &__eyebrow {
+    margin-bottom: 18rem;
+    color: $primary-primary600;
+  }
+
+  &__title {
+    max-width: 560rem;
+    @include h2;
+  }
+
+  &__text {
+    max-width: 420rem;
+    margin: 24rem 0 0;
+    color: $neutral-neutral700;
+    font-size: 16rem;
+    line-height: 140%;
+  }
+
+  &__button {
+    margin-top: 30rem;
+  }
+
+  &__media {
+    width: 100%;
+    height: clamp(360rem, 48svh, 520rem);
+    transition: opacity 900ms ease 140ms, transform 900ms cubic-bezier(0.2, 0.65, 0.3, 1) 140ms;
+  }
+
+  &.is-visible {
+    .about__content,
+    .about__media {
+      opacity: 1;
+      transform: translate(0);
+    }
+  }
+}
+
+html.js .about:not(.is-visible) {
+  .about__content {
+    opacity: 0;
+    transform: translateY(24rem);
+  }
+
+  .about__media {
+    opacity: 0;
+    transform: translateX(24rem);
+  }
+}
+
+@media (max-width: 1200px) {
+  .about {
+    &__container {
+      gap: 40rem;
+    }
+
+    &__title {
+      font-size: clamp(46rem, 5vw, 64rem);
+    }
+
+    &__media {
+      height: clamp(320rem, 42svh, 420rem);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    min-height: auto;
+    padding-block: 56rem;
+
+    &__container {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32rem;
+    }
+
+    &__content {
+      max-width: 460rem;
+    }
+
+    &__title {
+      font-size: clamp(42rem, 12vw, 58rem);
+    }
+
+    &__text {
+      margin-top: 18rem;
+      font-size: 15rem;
+    }
+
+    &__button {
+      margin-top: 24rem;
+    }
+
+    &__media {
+      height: clamp(220rem, 65vw, 300rem);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__content,
+  .about__media {
+    transition-duration: 0.01ms !important;
+  }
+}

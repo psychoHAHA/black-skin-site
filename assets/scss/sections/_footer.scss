@@ -1,0 +1,200 @@
+@use '../base/variables' as *;
+
+.footer {
+  padding-block: 64rem 30rem;
+  background: $primary-primary900;
+  color: $neutral-neutral100;
+
+  .container {
+    display: grid;
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) auto;
+    align-items: center;
+    gap: 48rem;
+    padding-bottom: 56rem;
+    border-bottom: 1rem solid rgba($neutral-neutral100, 0.24);
+  }
+
+  &__brand {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 40rem;
+  }
+
+  &__logo {
+    font-family: $font-second;
+    font-size: 32rem;
+    font-weight: 500;
+    line-height: 0.76;
+  }
+
+  &__brand-caption {
+    position: relative;
+    font-family: $font-third;
+    font-size: 10rem;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: -20rem;
+      width: 1rem;
+      height: 36rem;
+      background: rgba($neutral-neutral100, 0.4);
+      content: '';
+      transform: translateY(-50%);
+    }
+  }
+
+  &__intro {
+    max-width: 440rem;
+  }
+
+  &__eyebrow,
+  &__label {
+    margin: 0;
+    color: $neutral-neutral400;
+    font-family: $font-third;
+    font-size: 10rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__message {
+    margin: 12rem 0 0;
+    font-family: $font-second;
+    font-size: clamp(26rem, 3vw, 40rem);
+    line-height: 1.05;
+  }
+
+  &__button {
+    border-color: $neutral-neutral100;
+    color: $neutral-neutral100;
+
+    &::before {
+      background: $neutral-neutral100;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $primary-primary900;
+    }
+  }
+
+  &__bottom {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    gap: 32rem;
+    padding-top: 32rem;
+  }
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10rem;
+    font-size: 13rem;
+    line-height: 1.4;
+  }
+
+  &__label {
+    margin-bottom: 4rem;
+  }
+
+  &__nav a,
+  &__group a {
+    transition: color 250ms ease;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent-accent300;
+    }
+  }
+
+  &__group p {
+    margin: 0;
+  }
+
+  &__copyright {
+    align-self: end;
+    margin: 0;
+    color: $neutral-neutral400;
+    font-family: $font-third;
+    font-size: 10rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .footer {
+    &__top {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 32rem;
+    }
+
+    &__intro {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    &__bottom {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &__copyright {
+      align-self: start;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    padding-block: 42rem 24rem;
+
+    &__top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28rem;
+      padding-bottom: 36rem;
+    }
+
+    &__intro {
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    &__brand {
+      gap: 30rem;
+    }
+
+    &__brand-caption::before {
+      left: -15rem;
+    }
+
+    &__button {
+      justify-self: start;
+    }
+
+    &__bottom {
+      gap: 28rem 20rem;
+      padding-top: 28rem;
+    }
+
+    &__copyright {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer__nav a,
+  .footer__group a {
+    transition-duration: 0.01ms !important;
+  }
+}

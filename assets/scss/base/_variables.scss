@@ -1,0 +1,55 @@
+$font-main: 'Century Gothic', 'Arial', 'Helvetica', sans-serif;
+$font-second: 'Cormorant Garamond', 'Georgia', serif;
+$font-third: 'IBM Plex Mono', 'Courier New', monospace;
+
+$white: #fff;
+$black: #171513;
+
+// Primary — тёмные оттенки
+$primary-primary900: #211d1a; // основные кнопки, заголовки
+$primary-primary800: #302823;
+$primary-primary700: #493b34;
+$primary-primary600: #65534a;
+$primary-primary500: #806b60;
+$brand-brand500: $primary-primary900;
+
+// Secondary — тёплые фоновые оттенки
+$secondary-secondary100: #f5efea;
+$secondary-secondary200: #e9dfd8; // основной фон страницы
+$secondary-secondary300: #dcd0c7;
+$secondary-secondary400: #cbbcb1;
+$secondary-secondary500: #b7a69a;
+
+// Neutral — текст и интерфейс
+$neutral-neutral900: #211d1a; // основной текст
+$neutral-neutral800: #332b26;
+$neutral-neutral700: #514640;
+$neutral-neutral600: #71635b; // вторичный текст
+$neutral-neutral500: #93847b;
+$neutral-neutral400: #b4a69d;
+$neutral-neutral300: #cfc4bc; // линии и разделители
+$neutral-neutral200: #e2d9d2;
+$neutral-neutral100: #f8f5f2;
+
+// Accent — дополнительные оттенки
+$accent-accent500: #a68e7e; // деликатные акценты
+$accent-accent400: #c2aa99;
+$accent-accent300: #d8c5b8;
+$border: $neutral-neutral300;
+$error: #c8443e;
+
+$tg: #2da5e1;
+$vk: #0077fe;
+
+$transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+:root {
+  --container: 1730rem;
+
+  --datepicker-color-active: $neutral-neutral900;
+  --datepicker-hover: $neutral-neutral900;
+  --datepicker-bg: $white;
+  --datepicker-bg-btn: transparent;
+  --datepicker-font-family: $font-main;
+  --datepicker-font-size: 12rem;
+}

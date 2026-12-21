@@ -1,0 +1,235 @@
+@use 'mixins' as *;
+@use 'variables' as *;
+@use 'sass:string';
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding: 80px;
+  // scrollbar-gutter: stable;
+  font-size: string.unquote('calc(100vw/1920)');
+
+  @include mobile {
+    font-size: string.unquote('calc(100vw/360)');
+  }
+
+  @include tablet {
+    font-size: string.unquote('calc(100vw/1200)');
+  }
+
+  @media (min-width: 2560px) {
+    font-size: string.unquote('calc(100vw/3440)');
+  }
+}
+
+body {
+  scrollbar-gutter: stable;
+  position: relative;
+  background: $secondary-secondary200;
+  color: $neutral-neutral900;
+  display: flex;
+  flex-direction: column;
+  @include bodyM;
+  padding: 0;
+  margin: 0;
+  // width: 100vw;
+  width: 100%;
+  min-height: 100vh;
+  // overflow-x: hidden;
+  overflow-x: clip;
+  // padding-top: calc(var(--headerHeight, 80rem) + 19rem);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  z-index: 1;
+
+  &.modal-opened {
+    overflow: hidden;
+  }
+
+  @include mobile {
+    // padding-top: calc(var(--headerHeight, 50rem) + 12rem);
+  }
+
+  &:has(.intro--pages),
+  &:has(.pages) {
+    padding-top: calc(var(--headerHeight, 121rem));
+
+    @include mobile {
+      padding-top: calc(var(--headerHeight, 92rem));
+    }
+
+    .header {
+      &__top {
+        background-color: #f7f7f7;
+        color: $neutral-neutral600;
+      }
+
+      &__container {
+        &::after {
+          transform: scaleY(1);
+          // transform-origin: top;
+        }
+      }
+
+      &__logo {
+        & svg path {
+          fill: $brand-brand500;
+        }
+      }
+
+      &__nav {
+        & ul {
+          & li {
+            & a {
+              color: $neutral-neutral900;
+            }
+
+            &.hover-link.white::before {
+              background-color: $neutral-neutral900;
+            }
+
+            &.hover-link.white a::before {
+              background: linear-gradient(90deg,
+                  #121010 0%,
+                  rgba(249, 26, 16, 0) 100%);
+            }
+
+            &.hover-link.white a::after {
+              background: linear-gradient(-90deg,
+                  #121010 0%,
+                  rgba(249, 26, 16, 0) 100%);
+            }
+          }
+        }
+      }
+
+      &__button {
+        background-color: $white;
+        color: $neutral-neutral900;
+        border-color: $neutral-neutral400;
+
+        & span {
+
+          &::before,
+          &::after {
+            background-color: $neutral-neutral900;
+          }
+        }
+      }
+
+      &__phone {
+        color: $neutral-neutral900;
+
+        &.hover-link::before {
+          background-color: $neutral-neutral900;
+        }
+
+        &.hover-link span::before {
+          background: linear-gradient(90deg,
+              #121010 0%,
+              rgba(249, 26, 16, 0) 100%);
+        }
+
+        &.hover-link span::after {
+          background: linear-gradient(-90deg,
+              #121010 0%,
+              rgba(249, 26, 16, 0) 100%);
+        }
+      }
+
+      &__burger {
+        &::after {
+          background-color: $neutral-neutral900;
+        }
+      }
+
+      &__phone-mobile {
+        &::after {
+          background-color: $neutral-neutral700;
+        }
+      }
+    }
+  }
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  margin: 0;
+}
+
+h1 {
+  @include h1;
+}
+
+h2 {
+  @include h2;
+}
+
+p:last-child {
+  margin: 0;
+}
+
+blockquote {
+  position: relative;
+  border-left: 4rem solid var(--main-color);
+  padding: 1rem 1rem 1rem 2rem;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.br-mobile,
+.show-mobile {
+  @include mobile {
+    display: none !important;
+  }
+}
+
+.br-desktop,
+.show-desktop {
+  @include mobile {
+    display: none;
+  }
+}

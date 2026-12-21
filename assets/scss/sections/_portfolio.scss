@@ -1,0 +1,118 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.portfolio {
+  padding-block: 64rem;
+  background-color: $primary-primary900;
+  color: $white;
+
+  .section__header {
+    margin-bottom: 32rem;
+  }
+
+  .subtitle {
+    color: $accent-accent400;
+  }
+
+  .title {
+    color: $white;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20rem;
+  }
+}
+
+.portfolio-card {
+  min-width: 0;
+  overflow: hidden;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 750ms ease, transform 750ms cubic-bezier(0.2, 0.65, 0.3, 1), box-shadow 450ms ease;
+
+  &:nth-child(2) {
+    transition-delay: 100ms;
+  }
+
+  &:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
+  &__image {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: $primary-primary800;
+
+    &::after {
+      position: absolute;
+      inset: 14rem;
+      border: 1rem solid rgba(255, 255, 255, 0.7);
+      content: '';
+      opacity: 0;
+      transition: opacity $transition;
+    }
+
+    & img {
+      display: block;
+      object-position: center 42%;
+      transition: transform 800ms cubic-bezier(0.2, 0.65, 0.3, 1), filter $transition;
+      filter: saturate(0.86);
+    }
+  }
+
+  @include hover {
+    box-shadow: 0 18rem 40rem rgba(0, 0, 0, 0.2);
+
+    .portfolio-card__image img {
+      transform: scale(1.045);
+      filter: saturate(1);
+    }
+
+    .portfolio-card__image::after {
+      opacity: 1;
+    }
+  }
+}
+
+html.js .portfolio:not(.is-visible) .portfolio-card {
+  opacity: 0;
+  transform: translateY(24rem);
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .portfolio__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio {
+    padding-block: 40rem;
+
+    .section__header {
+      margin-bottom: 22rem;
+    }
+
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18rem;
+    }
+  }
+}
+
+@media (hover: none) {
+  .portfolio-card {
+    transform: none;
+    transition: opacity 750ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card,
+  .portfolio-card * {
+    transition-duration: 0.01ms !important;
+  }
+}

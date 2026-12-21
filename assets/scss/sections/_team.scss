@@ -1,0 +1,136 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.team {
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1);
+  }
+
+  &-item {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    &__image {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+
+      &::after {
+        position: absolute;
+        inset: 35% 0 0;
+        background: linear-gradient(180deg, transparent 0%, rgba(25, 20, 17, 0.78) 100%);
+        content: '';
+        opacity: 0.8;
+        transition: opacity $transition;
+      }
+
+      & img {
+        display: block;
+        transition: transform $transition, filter $transition;
+        filter: saturate(0.82);
+      }
+    }
+
+    &__content {
+      position: absolute;
+      z-index: 1;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8rem;
+      padding: 24rem;
+      color: $white;
+      transform: translateY(10rem);
+      transition: transform $transition;
+    }
+
+    &__name {
+      width: fit-content;
+      font-family: $font-second;
+      font-size: 32rem;
+      line-height: 100%;
+
+      &::after {
+        display: block;
+        width: 36rem;
+        height: 1rem;
+        margin-top: 8rem;
+        background-color: currentColor;
+        content: '';
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform $transition;
+      }
+    }
+
+    &__role {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 8rem;
+      opacity: 0;
+      transform: translateY(8rem);
+      transition: opacity $transition, transform $transition;
+
+      & span {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 8rem;
+        color: inherit;
+
+        &::after {
+          content: '';
+          width: 2rem;
+          height: 2rem;
+          background-color: currentColor;
+          border-radius: 50%;
+        }
+      }
+    }
+
+    @include hover {
+      .team-item__image::after {
+        opacity: 1;
+      }
+
+      .team-item__image img {
+        transform: scale(1.04);
+        filter: saturate(1);
+      }
+
+      .team-item__content {
+        transform: translateY(0);
+      }
+
+      .team-item__name::after {
+        transform: scaleX(1);
+      }
+
+      .team-item__role {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@media (hover: none) {
+  .team-item__content {
+    transform: none;
+  }
+
+  .team-item__name::after {
+    transform: scaleX(1);
+  }
+
+  .team-item__role {
+    opacity: 1;
+    transform: none;
+  }
+}

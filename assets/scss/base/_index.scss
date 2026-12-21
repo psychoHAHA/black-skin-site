@@ -1,0 +1,162 @@
+@use 'fonts';
+@use 'mixins' as *;
+@use 'variables' as *;
+@forward 'normalize';
+
+.main {
+  position: relative;
+  z-index: 2;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container, 1840rem);
+  margin: 0 auto;
+
+  @include mobile {
+    max-width: 100%;
+    padding: 0 16rem;
+  }
+
+  @include tablet {
+    padding: 0 20rem;
+  }
+}
+
+.container-fluid {
+  width: 100%;
+  max-width: 1920rem;
+  margin: 0 auto;
+}
+
+.image-offset {
+  outline: 1rem solid $brand-brand500;
+  outline-offset: 20rem;
+  margin: 20rem;
+
+  @include mobile {
+    outline-offset: 8rem;
+    margin: 8rem;
+  }
+}
+
+.hover-link {
+  position: relative;
+  width: 100%;
+
+  @include hover {
+    &::before {
+      opacity: 1;
+    }
+
+    & a {
+      color: $brand-brand500;
+      &::after {
+        transform: scale(1);
+      }
+
+      &::before {
+        transform: scale(1);
+      }
+    }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: calc(100% + 5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5rem;
+    height: 5rem;
+    background-color: $brand-brand500;
+    opacity: 0;
+    transition: opacity $transition;
+  }
+
+  & a {
+    transition: color $transition;
+    width: 100%;
+    &::after {
+      content: '';
+      position: absolute;
+      top: calc(100% + 7.5rem);
+      left: 0;
+      width: calc(50% - 10rem);
+      height: 1rem;
+      background: linear-gradient(
+        -90deg,
+        #f91a10 0%,
+        rgba(249, 26, 16, 0) 100%
+      );
+      transform: scale(0);
+      transform-origin: right; 
+      transition: transform $transition;
+      transition-delay: 0.2s;
+    }
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(100% + 7.5rem);
+      right: 0;
+      width: calc(50% - 10rem);
+      height: 1rem;
+      background: linear-gradient(90deg, #f91a10 0%, rgba(249, 26, 16, 0) 100%);
+      transform: scale(0);
+      transform-origin: left; 
+      transition: transform $transition;
+      transition-delay: 0.2s;
+    }
+  }
+
+  &.white {
+    &::before {
+      background-color: $white;
+    }
+
+    & a {
+      color: $white;
+    }
+
+    & a::after {
+      background: linear-gradient(-90deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%);
+    }
+
+    & a::before {
+      background: linear-gradient(90deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%);
+    }
+  }
+}
+
+.h1 {
+  @include h1;
+}
+
+.h2 {
+  @include h2;
+}
+
+.h3 {
+  @include h3;
+}
+
+.h4-light {
+  @include h4-light;
+}
+
+.h4 {
+  @include h4;
+}
+
+.p1 {
+  @include p1;
+}
+
+.bodymed {
+  @include bodyM;
+}
+
+.bodyl {
+  @include bodyL;
+}
