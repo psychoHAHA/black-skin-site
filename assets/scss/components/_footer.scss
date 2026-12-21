@@ -158,6 +158,27 @@
   .footer {
     padding-block: 42rem 24rem;
 
+    &__logo {
+      font-size: 28rem;
+    }
+
+    &__brand-caption {
+      font-size: 9rem;
+    }
+
+    &__message {
+      font-size: clamp(22rem, 3vw, 34rem);
+    }
+
+    &__group {
+      font-size: 12rem;
+    }
+
+    &__label,
+    &__copyright {
+      font-size: 9rem;
+    }
+
     &__top {
       grid-template-columns: minmax(0, 1fr);
       gap: 28rem;

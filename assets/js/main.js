@@ -1,4 +1,5 @@
 import 'swiper/css';
+import 'swiper/css/pagination';
 import '../scss/style.scss';
 import './slider.js';
 import './portfolio.js';
@@ -7,6 +8,49 @@ import './about.js';
 document.documentElement.classList.add('js');
 
 const header = document.querySelector('.header');
+
+if (header) {
+  const menuToggle = header.querySelector('.header__toggle');
+  const mobileMenu = header.querySelector('.header__mobile-menu');
+
+  if (menuToggle && mobileMenu) {
+    const setMenuOpen = (isOpen) => {
+      header.classList.toggle('is-menu-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+      mobileMenu.inert = !isOpen;
+      document.body.classList.toggle('modal-opened', isOpen);
+    };
+
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    mobileMenu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (menuToggle.getAttribute('aria-expanded') === 'true' && !header.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768 && menuToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+      }
+    });
+  }
+}
 
 const preloader = document.querySelector('#preloader');
 

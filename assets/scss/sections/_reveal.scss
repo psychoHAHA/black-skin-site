@@ -10,7 +10,8 @@
 .team,
 .portfolio,
 .about {
-  --section-container-offset: max(calc((100% - var(--container)) / 2), 0rem);
+  // --section-container-offset: max(calc((100% - var(--container)) / 2), 0rem);
+  --section-container-offset: 0;
 }
 
 .team::before,

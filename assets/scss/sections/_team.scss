@@ -84,6 +84,12 @@
         gap: 8rem;
         color: inherit;
 
+        &:last-of-type {
+          &::after {
+            display: none;
+          }
+        }
+
         &::after {
           content: '';
           width: 2rem;
@@ -117,6 +123,25 @@
         transform: translateY(0);
       }
     }
+  }
+}
+
+.team__slider {
+  position: relative;
+  overflow: visible;
+}
+
+@media (max-width: 768px) {
+  .team-item__image {
+    aspect-ratio: 5 / 6;
+  }
+
+  .team-item__content {
+    padding: 18rem;
+  }
+
+  .team-item__name {
+    font-size: 26rem;
   }
 }
 

@@ -1,0 +1,33 @@
+@use '../base/variables' as *;
+
+@media (max-width: 768px) {
+  .slider-pagination.swiper-pagination {
+    position: relative;
+    top: auto !important;
+    bottom: auto !important;
+    left: 50% !important;
+    width: max-content;
+    margin-top: 14rem;
+    transform: translateX(-50%);
+  }
+
+  .slider-pagination .swiper-pagination-bullet {
+    width: 6rem;
+    height: 6rem;
+    margin: 0 3rem;
+    border-radius: 0;
+    background-color: $primary-primary700;
+    opacity: 1;
+    transition: background-color 240ms ease, transform 240ms ease, left 240ms ease !important;
+  }
+
+  .slider-pagination .swiper-pagination-bullet-active {
+    background-color: $primary-primary900;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-pagination .swiper-pagination-bullet {
+    transition: none !important;
+  }
+}

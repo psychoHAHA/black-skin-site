@@ -31,14 +31,40 @@
         </div>
         <nav class="header__nav" aria-label="Основная навигация">
           <ul>
+            <li><a href="#team">Команда</a></li>
             <li><a href="#portfolio">Портфолио</a></li>
             <li><a href="#about">О студии</a></li>
-            <li><a href="#contact">Запись</a></li>
-            <li><a href="#contact">Контакты</a></li>
           </ul>
         </nav>
         <div class="header__right">
           <a class="button button--glass header__button" href="#contact">
+            Записаться <span class="button__icon" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <button
+          class="header__toggle"
+          type="button"
+          aria-label="Открыть меню"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+      <div class="header__mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+        <div class="container header__mobile-content">
+          <nav class="header__mobile-nav" aria-label="Навигация">
+            <a href="#portfolio">Портфолио</a>
+            <a href="#about">О студии</a>
+            <a href="#contact">Запись</a>
+            <a href="#contact">Контакты</a>
+          </nav>
+          <div class="header__mobile-contact">
+            <a class="header__mobile-phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
+            <p>Екатеринбург, [адрес студии]</p>
+          </div>
+          <a class="button button--primary header__mobile-button" href="#contact">
             Записаться <span class="button__icon" aria-hidden="true">→</span>
           </a>
         </div>
@@ -80,7 +106,7 @@
         </div>
       </div>
 
-      <section class="section team">
+      <section class="section team" id="team">
         <div class="container">
           <div class="section__header">
             <div class="section__left">
@@ -141,6 +167,33 @@
                 </div>
               </article>
             </div>
+            <div
+              class="slider-controls"
+              data-slider-controls="team"
+              aria-label="Навигация по мастерам"
+              role="group"
+              hidden
+            >
+              <button
+                class="slider-controls__button slider-controls__button--prev"
+                type="button"
+                aria-label="Предыдущие мастера"
+              >
+                ←
+              </button>
+              <button
+                class="slider-controls__button slider-controls__button--next"
+                type="button"
+                aria-label="Следующие мастера"
+              >
+                →
+              </button>
+            </div>
+            <div
+              class="slider-pagination swiper-pagination"
+              role="group"
+              aria-label="Слайды команды"
+            ></div>
           </div>
         </div>
       </section>
@@ -154,34 +207,63 @@
             </div>
           </div>
 
-          <div class="portfolio__grid">
-            <article class="portfolio-card">
-              <div class="portfolio-card__image">
-                <img
-                  src="./assets/images/portfolio/1.webp"
-                  alt="Цветная татуировка с волком и цветами на предплечье"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-            <article class="portfolio-card">
-              <div class="portfolio-card__image">
-                <img
-                  src="./assets/images/portfolio/1.webp"
-                  alt="Цветная татуировка с волком и цветами на предплечье"
-                  loading="lazy"
-                />
-              </div>
-            </article>
-            <article class="portfolio-card">
-              <div class="portfolio-card__image">
-                <img
-                  src="./assets/images/portfolio/1.webp"
-                  alt="Цветная татуировка с волком и цветами на предплечье"
-                  loading="lazy"
-                />
-              </div>
-            </article>
+          <div class="portfolio__slider swiper">
+            <div class="swiper-wrapper">
+              <article class="portfolio-card swiper-slide">
+                <div class="portfolio-card__image">
+                  <img
+                    src="./assets/images/portfolio/1.webp"
+                    alt="Цветная татуировка с волком и цветами на предплечье"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+              <article class="portfolio-card swiper-slide">
+                <div class="portfolio-card__image">
+                  <img
+                    src="./assets/images/portfolio/1.webp"
+                    alt="Цветная татуировка с волком и цветами на предплечье"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+              <article class="portfolio-card swiper-slide">
+                <div class="portfolio-card__image">
+                  <img
+                    src="./assets/images/portfolio/1.webp"
+                    alt="Цветная татуировка с волком и цветами на предплечье"
+                    loading="lazy"
+                  />
+                </div>
+              </article>
+            </div>
+            <div
+              class="slider-controls"
+              data-slider-controls="portfolio"
+              aria-label="Навигация по портфолио"
+              role="group"
+              hidden
+            >
+              <button
+                class="slider-controls__button slider-controls__button--prev"
+                type="button"
+                aria-label="Предыдущие работы"
+              >
+                ←
+              </button>
+              <button
+                class="slider-controls__button slider-controls__button--next"
+                type="button"
+                aria-label="Следующие работы"
+              >
+                →
+              </button>
+            </div>
+            <div
+              class="slider-pagination swiper-pagination"
+              role="group"
+              aria-label="Слайды портфолио"
+            ></div>
           </div>
         </div>
       </section>

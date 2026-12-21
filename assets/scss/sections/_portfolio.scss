@@ -18,10 +18,10 @@
     color: $white;
   }
 
-  &__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20rem;
+  &__slider {
+    position: relative;
+    width: 100%;
+    overflow: visible;
   }
 }
 
@@ -82,23 +82,12 @@ html.js .portfolio:not(.is-visible) .portfolio-card {
   transform: translateY(24rem);
 }
 
-@media (min-width: 769px) and (max-width: 1200px) {
-  .portfolio__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 768px) {
   .portfolio {
     padding-block: 40rem;
 
     .section__header {
       margin-bottom: 22rem;
-    }
-
-    &__grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18rem;
     }
   }
 }

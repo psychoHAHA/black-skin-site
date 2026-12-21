@@ -1,0 +1,82 @@
+@use '../base/variables' as *;
+
+.slider-controls {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: -21rem;
+  left: -21rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  transform: translateY(-50%);
+
+  &[hidden] {
+    display: none;
+  }
+
+  &__button {
+    display: inline-flex;
+    width: 42rem;
+    height: 42rem;
+    align-items: center;
+    justify-content: center;
+    border: 1rem solid rgba($white, 0.42);
+    border-radius: 0;
+    background-color: rgba($primary-primary900, 0.94);
+    color: $white;
+    font-family: $font-main;
+    font-size: 18rem;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, opacity 220ms ease;
+
+    &:focus-visible {
+      outline: 2rem solid $white;
+      outline-offset: 3rem;
+    }
+
+    &:hover:not(.swiper-button-disabled) {
+      border-color: rgba($white, 0.72);
+      background-color: $primary-primary800;
+    }
+
+    &--next:hover:not(.swiper-button-disabled) {
+      border-color: $white;
+      background-color: $white;
+      color: $primary-primary900;
+    }
+
+    &.swiper-button-disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .slider-controls {
+    display: none !important;
+  }
+
+  .swiper.team__slider {
+    width: calc(100% - 10rem);
+    margin-inline: 5rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  .swiper.team__slider,
+  .swiper.portfolio__slider {
+    width: calc(100% - 2rem);
+    margin-inline: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slider-controls__button {
+    transition-duration: 0.01ms !important;
+  }
+}

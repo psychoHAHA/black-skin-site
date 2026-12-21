@@ -10,7 +10,7 @@
   gap: 18rem;
   padding-inline: 24rem;
   border: 1rem solid transparent;
-  border-radius: 999rem;
+  border-radius: 0;
   background: transparent;
   font-family: $font-main;
   font-size: 14rem;
@@ -23,7 +23,6 @@
     position: absolute;
     z-index: -1;
     inset: -5rem;
-    border-radius: inherit;
     content: '';
   }
 
@@ -40,7 +39,7 @@
 
   &::before {
     background: $primary-primary900;
-    clip-path: inset(0 round 999rem);
+    clip-path: inset(0);
     transition: clip-path 400ms ease;
   }
 
@@ -49,7 +48,7 @@
     color: $primary-primary900;
 
     &::before {
-      clip-path: inset(0 0 0 100% round 999rem);
+      clip-path: inset(0 0 0 100%);
     }
   }
 }
@@ -60,7 +59,7 @@
 
   &::before {
     background: $primary-primary900;
-    clip-path: inset(0 100% 0 0 round 999rem);
+    clip-path: inset(0 100% 0 0);
     transition: clip-path 400ms ease;
   }
 
@@ -69,7 +68,7 @@
     color: $white;
 
     &::before {
-      clip-path: inset(0 round 999rem);
+      clip-path: inset(0);
     }
   }
 }
@@ -77,4 +76,14 @@
 .button__icon {
   font-size: 18rem;
   line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .button {
+    font-size: 13rem;
+  }
+
+  .button__icon {
+    font-size: 16rem;
+  }
 }

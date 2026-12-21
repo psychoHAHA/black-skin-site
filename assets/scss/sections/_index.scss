@@ -4,13 +4,18 @@
 @use "./team";
 @use "./portfolio";
 @use "./about";
-@use "./footer";
 @use "./reveal";
 
 .section {
   padding-block: 60rem;
   overflow: hidden;
   width: 100%;
+  // max-width: 1920rem;
+  // margin-inline: auto;
+
+  @include mobile {
+    padding-block: 40rem;
+  }
 
   .section__header {
     display: flex;

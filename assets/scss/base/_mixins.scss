@@ -58,7 +58,7 @@
   text-transform: uppercase;
 
   @include mobile {
-    font-size: 28rem;
+    font-size: 26rem;
     line-height: 100%;
     letter-spacing: normal;
   }
@@ -74,7 +74,7 @@
   text-transform: uppercase;
 
   @include mobile {
-    font-size: 24rem;
+    font-size: 22rem;
     line-height: 100%;
     letter-spacing: normal;
   }
@@ -90,7 +90,7 @@
   text-transform: uppercase;
 
   @include mobile {
-    font-size: 20rem;
+    font-size: 19rem;
     line-height: 100%;
     letter-spacing: 0;
   }
@@ -105,7 +105,7 @@
   letter-spacing: 0.01em;
 
   @include mobile {
-    font-size: 16rem;
+    font-size: 15rem;
     line-height: 100%;
     letter-spacing: 0;
   }
@@ -120,7 +120,7 @@
   letter-spacing: 0.01em;
 
   @include mobile {
-    font-size: 16rem;
+    font-size: 15rem;
     line-height: 100%;
     letter-spacing: 0;
   }
@@ -135,7 +135,7 @@
   text-transform: none;
 
   @include mobile {
-    font-size: 24rem;
+    font-size: 22rem;
     line-height: 100%;
   }
 }
@@ -148,6 +148,10 @@
   line-height: 100%;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+
+  @include mobile {
+    font-size: 13rem;
+  }
 }
 
 @mixin headerM {
@@ -158,6 +162,10 @@
   line-height: 100%;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+
+  @include mobile {
+    font-size: 15rem;
+  }
 }
 
 @mixin bodyL {
@@ -168,7 +176,7 @@
   line-height: 100%;
 
   @include mobile {
-    font-size: 14rem;
+    font-size: 13rem;
     line-height: 100%;
   }
 }
@@ -181,7 +189,7 @@
   line-height: 100%;
 
   @include mobile {
-    font-size: 12rem;
+    font-size: 11rem;
     line-height: 100%;
   }
 }
@@ -193,6 +201,10 @@
   font-weight: 500;
   line-height: 100%;
   letter-spacing: 0.04em;
+
+  @include mobile {
+    font-size: 18rem;
+  }
 }
 
 @mixin buttonM {
@@ -204,7 +216,7 @@
   letter-spacing: 0.04em;
 
   @include mobile {
-    font-size: 14rem;
+    font-size: 13rem;
     line-height: 100%;
     letter-spacing: 0.03em;
   }
@@ -219,7 +231,7 @@
   letter-spacing: 0;
 
   @include mobile {
-    font-size: 12rem;
+    font-size: 11rem;
     line-height: 100%;
     letter-spacing: 0;
   }
@@ -233,4 +245,8 @@
   line-height: 100%;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+
+  @include mobile {
+    font-size: 11rem;
+  }
 }

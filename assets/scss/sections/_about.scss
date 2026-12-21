@@ -10,6 +10,10 @@
   background-color: $secondary-secondary200;
   color: $primary-primary900;
 
+  &::before {
+    display: none;
+  }
+
   &__container {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -77,9 +81,9 @@ html.js .about:not(.is-visible) {
       gap: 40rem;
     }
 
-    &__title {
-      font-size: clamp(46rem, 5vw, 64rem);
-    }
+    // &__title {
+    //   font-size: clamp(46rem, 5vw, 64rem);
+    // }
 
     &__media {
       height: clamp(320rem, 42svh, 420rem);
@@ -101,13 +105,13 @@ html.js .about:not(.is-visible) {
       max-width: 460rem;
     }
 
-    &__title {
-      font-size: clamp(42rem, 12vw, 58rem);
-    }
+    // &__title {
+    //   font-size: clamp(39rem, 11vw, 54rem);
+    // }
 
     &__text {
       margin-top: 18rem;
-      font-size: 15rem;
+      font-size: 14rem;
     }
 
     &__button {
