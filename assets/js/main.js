@@ -4,6 +4,7 @@ import '../scss/style.scss';
 import './slider.js';
 import './portfolio.js';
 import './about.js';
+import { Modals } from './modals.js';
 
 document.documentElement.classList.add('js');
 
@@ -20,7 +21,7 @@ if (header) {
       menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
       mobileMenu.setAttribute('aria-hidden', String(!isOpen));
       mobileMenu.inert = !isOpen;
-      document.body.classList.toggle('modal-opened', isOpen);
+      Modals.syncScrollLock();
     };
 
     menuToggle.addEventListener('click', () => {
@@ -28,7 +29,7 @@ if (header) {
     });
 
     mobileMenu.addEventListener('click', (event) => {
-      if (event.target.closest('a')) setMenuOpen(false);
+      if (event.target.closest('a, [data-modal-id]')) setMenuOpen(false);
     });
 
     document.addEventListener('click', (event) => {

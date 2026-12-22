@@ -37,7 +37,7 @@
           </ul>
         </nav>
         <div class="header__right">
-          <a class="button button--glass header__button" href="#contact">
+          <a class="button button--glass header__button" href="#contact" data-modal-id="modalOrder" aria-haspopup="dialog">
             Записаться <span class="button__icon" aria-hidden="true">→</span>
           </a>
         </div>
@@ -57,14 +57,14 @@
           <nav class="header__mobile-nav" aria-label="Навигация">
             <a href="#portfolio">Портфолио</a>
             <a href="#about">О студии</a>
-            <a href="#contact">Запись</a>
+            <a href="#contact" data-modal-id="modalOrder" aria-haspopup="dialog">Запись</a>
             <a href="#contact">Контакты</a>
           </nav>
           <div class="header__mobile-contact">
             <a class="header__mobile-phone" href="tel:+70000000000">+7 (000) 000-00-00</a>
             <p>Екатеринбург, [адрес студии]</p>
           </div>
-          <a class="button button--primary header__mobile-button" href="#contact">
+          <a class="button button--primary header__mobile-button" href="#contact" data-modal-id="modalOrder" aria-haspopup="dialog">
             Записаться <span class="button__icon" aria-hidden="true">→</span>
           </a>
         </div>
@@ -85,7 +85,7 @@
               и индивидуальность.
             </p>
             <div class="intro__actions">
-              <a class="button button--primary intro__button" href="#contact">
+              <a class="button button--primary intro__button" href="#contact" data-modal-id="modalOrder" aria-haspopup="dialog">
                 Записаться на сеанс
                 <span class="button__icon" aria-hidden="true">→</span>
               </a>
@@ -277,7 +277,7 @@
               Уютное пространство в центре Екатеринбурга, профессиональное
               оборудование и команда мастеров, которые слышат.
             </p>
-            <a class="button button--glass about__button" href="#contact">
+            <a class="button button--glass about__button" href="#contact" data-modal-id="modalOrder" aria-haspopup="dialog">
               Записаться <span class="button__icon" aria-hidden="true">→</span>
             </a>
           </div>
@@ -314,6 +314,8 @@
               href="https://t.me/your_username"
               target="_blank"
               rel="noreferrer"
+              data-modal-id="modalOrder"
+              aria-haspopup="dialog"
             >
               Записаться <span class="button__icon" aria-hidden="true">→</span>
             </a>
@@ -362,6 +364,33 @@
         </div>
       </footer>
     </main>
+
+    <section class="modal-order" data-modal="modalOrder" role="dialog" aria-modal="true" aria-labelledby="modal-order-title" aria-hidden="true" hidden inert>
+      <div class="modal-order__backdrop" data-modal-close></div>
+      <div class="modal-order__dialog">
+        <button class="modal-order__close" type="button" data-modal-close aria-label="Закрыть окно">
+          <span></span>
+          <span></span>
+        </button>
+        <div class="modal-order__eyebrow">BLACK SKIN · TATTOO STUDIO</div>
+        <h2 class="modal-order__title" id="modal-order-title">Запись на сеанс</h2>
+        <p class="modal-order__description">Оставьте контакты, и мы свяжемся с вами, чтобы обсудить идею.</p>
+        <form class="modal-order__form">
+          <label class="modal-order__field">
+            <span>Ваше имя</span>
+            <input type="text" name="name" autocomplete="name" placeholder="Как к вам обращаться" required />
+          </label>
+          <label class="modal-order__field">
+            <span>Номер телефона</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 (___) ___-__-__" required />
+          </label>
+          <button class="button button--primary modal-order__submit" type="submit">
+            Оставить заявку <span class="button__icon" aria-hidden="true">→</span>
+          </button>
+          <p class="modal-order__notice" data-modal-notice aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
 
     <script type="module" src="./assets/js/main.js"></script>
   </body>
