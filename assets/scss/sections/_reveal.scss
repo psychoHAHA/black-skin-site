@@ -43,7 +43,11 @@
   transform-origin: bottom;
 }
 
-.team::before,
+.team::before {
+  right: var(--section-container-offset);
+  background-color: rgba($primary-primary900, 0.3);
+}
+
 .about::before {
   right: var(--section-container-offset);
   background-color: rgba($primary-primary900, 0.3);

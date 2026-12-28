@@ -29,11 +29,11 @@
   }
 
   &.is-scrolled {
-    background-color: rgba($white, 0.96);
+    background-color: rgba($secondary-secondary100, 0.98);
     box-shadow: 0 8rem 24rem rgba($primary-primary900, 0.08);
 
     &::before {
-      background-color: rgba($white, 0.55);
+      background-color: rgba($secondary-secondary200, 0.5);
     }
   }
 
@@ -143,11 +143,11 @@
     padding: 12rem 0;
 
     &.is-menu-open {
-      background-color: rgba($white, 0.98);
+      background-color: rgba($secondary-secondary100, 0.98);
       box-shadow: 0 8rem 24rem rgba($primary-primary900, 0.08);
 
       &::before {
-        background-color: rgba($white, 0.98);
+        background-color: rgba($secondary-secondary200, 0.5);
       }
     }
 
@@ -229,7 +229,7 @@
       max-height: 0;
       overflow: hidden;
       overscroll-behavior: contain;
-      background: rgba($white, 0.98);
+      background: rgba($secondary-secondary100, 0.98);
       box-shadow: 0 18rem 30rem rgba($primary-primary900, 0.08);
       opacity: 0;
       transform: translateY(-12rem);

@@ -56,13 +56,26 @@ if (header) {
 const preloader = document.querySelector('#preloader');
 
 if (preloader) {
-  document.documentElement.classList.add('is-loading');
+  const root = document.documentElement;
+  root.classList.remove('is-loading');
+  Modals.lockScroll();
+  root.classList.add('is-loading');
 
   let isClosing = false;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const minimumDisplayTime = reduceMotion ? 0 : 900;
   const exitDuration = reduceMotion ? 0 : 920;
   const startedAt = performance.now();
+  const introImage = document.querySelector('.intro__image img');
+
+  const waitForImage = (image) => {
+    if (!image || image.complete) return Promise.resolve();
+
+    return new Promise((resolve) => {
+      image.addEventListener('load', resolve, { once: true });
+      image.addEventListener('error', resolve, { once: true });
+    });
+  };
 
   const closePreloader = () => {
     if (isClosing) return;
@@ -76,17 +89,17 @@ if (preloader) {
 
       window.setTimeout(() => {
         preloader.hidden = true;
-        document.documentElement.classList.remove('is-loading');
+        root.classList.remove('is-loading');
+        Modals.unlockScroll();
       }, exitDuration);
     }, remainingTime);
   };
 
-  if (document.readyState === 'complete') {
-    closePreloader();
-  } else {
-    window.addEventListener('load', closePreloader, { once: true });
-    window.setTimeout(closePreloader, 4500);
-  }
+  const pageReady = document.readyState === 'complete'
+    ? Promise.resolve()
+    : new Promise((resolve) => window.addEventListener('load', resolve, { once: true }));
+
+  Promise.all([pageReady, waitForImage(introImage)]).then(closePreloader);
 }
 
 if (header) {
